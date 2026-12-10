@@ -5,7 +5,11 @@ function TareaItem({ tarea, onCambiarEstado, onEliminar }) {
     <article className={`card h-100 shadow-sm ${completada ? "tarea-completada" : ""}`}>
       <div className="card-body d-flex flex-column">
         <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-          <h3 className="h6 card-title mb-0">{tarea.titulo}</h3>
+         <h3 className={`h5 card-title mb-0 text-break ${
+          tarea.completada ? "text-decoration-line-through text-body-secondary" : ""
+          }`}>
+          {tarea.titulo}
+          </h3>
           <span className={`badge ${completada ? "text-bg-success" : "text-bg-warning"}`}>
             {completada ? "Completada" : "Pendiente"}
           </span>
