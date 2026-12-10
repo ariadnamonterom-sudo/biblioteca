@@ -10,9 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
-  },
+  "bootstrap": "^5.3.8",
+  "bootstrap-icons": "^1.13.2",
+  "react": "...",
+  "react-dom": "..."
+},
   "devDependencies": {
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
