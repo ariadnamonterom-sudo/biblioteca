@@ -4,6 +4,7 @@ import TareaItem from "./components/TareaItem";
 import { obtenerTareas, crearTarea, modificarTarea, eliminarTarea }
   from "./services/tareasApi";
 import TareaForm from "./components/TareaForm";
+import Cabecera from "./components/Cabecera";
 
  
 function App() {
@@ -79,49 +80,52 @@ function guardarApiKey() {
   sessionStorage.setItem("apiKey", apiKey);
   mostrarAviso("ok", "Clave guardada durante la sesión");
 }
+ const pendientes = tareas.filter((t) => !t.completada).length;
+
  
   return (
-    <main>
-      <h1>Gestor de tareas -prueba</h1>
-      {cargando && <p>Cargando...</p>}
-      {!cargando && errorCarga && (
-        <div role="alert">
-          <p>{errorCarga}</p>
-          <button onClick={reintentar}>Reintentar</button>
-        </div>
-      )}
-      {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
- 
-{!cargando && !errorCarga && tareas.map((tarea) => (
-  <TareaItem
-    key={tarea.id}
-    tarea={tarea}
-    onCambiarEstado={manejarCambiarEstado}
-    onEliminar={manejarEliminar}
-  />
-))}
-{aviso && (
-  <p className={`aviso aviso-${aviso.tipo}`} role="status">
-    {aviso.texto}
-  </p>
-)}
- <section>
-  <h2>Acceso a operaciones protegidas</h2>
-  <input
-    type="password"
-    value={apiKey}
-    onChange={(e) => setApiKey(e.target.value)}
-    placeholder="API key"
-  />
-  <button onClick={guardarApiKey}>Guardar durante la sesión</button>
-</section>
+    <>
+      <Cabecera total={tareas.length} pendientes={pendientes} />
+      <main>
+        
+        {cargando && <p>Cargando...</p>}
+        {!cargando && errorCarga && (
+          <div role="alert">
+            <p>{errorCarga}</p>
+            <button onClick={reintentar}>Reintentar</button>
+          </div>
+        )}
+        {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
 
-<TareaForm onCrear={manejarCrear} />
-    </main>
+        {!cargando && !errorCarga && tareas.map((tarea) => (
+          <TareaItem
+            key={tarea.id}
+            tarea={tarea}
+            onCambiarEstado={manejarCambiarEstado}
+            onEliminar={manejarEliminar}
+          />
+        ))}
+        {aviso && (
+          <p className={`aviso aviso-${aviso.tipo}`} role="status">
+            {aviso.texto}
+          </p>
+        )}
+        <section>
+          <h2>Acceso a operaciones protegidas</h2>
+          <input
+            type="password"
+            value={apiKey}
+            onChange={(e) => setApiKey(e.target.value)}
+            placeholder="API key"
+          />
+          <button onClick={guardarApiKey}>Guardar durante la sesión</button>
+        </section>
+
+        <TareaForm onCrear={manejarCrear} />
+      </main>
+    </>
   );
 }
-
-
 
 
 
