@@ -84,47 +84,50 @@ function guardarApiKey() {
 
  
   return (
-    <>
-      <Cabecera total={tareas.length} pendientes={pendientes} />
-      <main>
-        
-        {cargando && <p>Cargando...</p>}
-        {!cargando && errorCarga && (
-          <div role="alert">
-            <p>{errorCarga}</p>
-            <button onClick={reintentar}>Reintentar</button>
-          </div>
-        )}
-        {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
-
-        {!cargando && !errorCarga && tareas.map((tarea) => (
-          <TareaItem
-            key={tarea.id}
-            tarea={tarea}
-            onCambiarEstado={manejarCambiarEstado}
-            onEliminar={manejarEliminar}
-          />
-        ))}
-        {aviso && (
-          <p className={`aviso aviso-${aviso.tipo}`} role="status">
-            {aviso.texto}
-          </p>
-        )}
-        <section>
-          <h2>Acceso a operaciones protegidas</h2>
-          <input
-            type="password"
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            placeholder="API key"
-          />
-          <button onClick={guardarApiKey}>Guardar durante la sesión</button>
+  <>
+    <Cabecera total={tareas.length} pendientes={pendientes} />
+ 
+    <main className="container pb-5">
+      {/* provisional: aviso del Bloque 2 (paso 9) */}
+      {aviso && (
+        <p className={`aviso aviso-${aviso.tipo}`} role="status">{aviso.texto}</p>
+      )}
+ 
+      <div className="row g-4">
+        <div className="col-12 col-lg-4">
+          {/* provisional: clave del Bloque 2 (paso 6) */}
+          <section>
+            <h2>Acceso a operaciones protegidas</h2>
+            <input type="password" value={apiKey} placeholder="API key"
+              onChange={(e) => setApiKey(e.target.value)} />
+            <button onClick={guardarApiKey}>Guardar durante la sesión</button>
+          </section>
+          <TareaForm onCrear={manejarCrear} />
+        </div>
+ 
+        <section className="col-12 col-lg-8" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista" className="h4 mb-3">
+            Tareas <span className="badge text-bg-secondary">{tareas.length}</span>
+          </h2>
+          {/* provisional: estados y lista del Bloque 2 (pasos 8 y 9) */}
+          {cargando && <p>Cargando...</p>}
+          {!cargando && errorCarga && (
+            <div role="alert">
+              <p>{errorCarga}</p>
+              <button onClick={reintentar}>Reintentar</button>
+            </div>
+          )}
+          {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
+          {!cargando && !errorCarga && tareas.map((tarea) => (
+            <TareaItem key={tarea.id} tarea={tarea}
+              onCambiarEstado={manejarCambiarEstado} onEliminar={manejarEliminar} />
+          ))}
         </section>
+      </div>
+    </main>
+  </>
+);
 
-        <TareaForm onCrear={manejarCrear} />
-      </main>
-    </>
-  );
 }
 
 
