@@ -5,6 +5,7 @@ import { obtenerTareas, crearTarea, modificarTarea, eliminarTarea }
   from "./services/tareasApi";
 import TareaForm from "./components/TareaForm";
 import Cabecera from "./components/Cabecera";
+import PanelApiKey from "./components/PanelApiKey";
 
  
 function App() {
@@ -96,12 +97,8 @@ function guardarApiKey() {
       <div className="row g-4">
         <div className="col-12 col-lg-4">
           {/* provisional: clave del Bloque 2 (paso 6) */}
-          <section>
-            <h2>Acceso a operaciones protegidas</h2>
-            <input type="password" value={apiKey} placeholder="API key"
-              onChange={(e) => setApiKey(e.target.value)} />
-            <button onClick={guardarApiKey}>Guardar durante la sesión</button>
-          </section>
+          <PanelApiKey apiKey={apiKey} onCambiar={setApiKey} onGuardar={guardarApiKey} />
+
           <TareaForm onCrear={manejarCrear} />
         </div>
  
