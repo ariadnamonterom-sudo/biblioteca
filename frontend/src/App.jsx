@@ -114,11 +114,20 @@ function guardarApiKey() {
               <button onClick={reintentar}>Reintentar</button>
             </div>
           )}
-          {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
-          {!cargando && !errorCarga && tareas.map((tarea) => (
-            <TareaItem key={tarea.id} tarea={tarea}
-              onCambiarEstado={manejarCambiarEstado} onEliminar={manejarEliminar} />
-          ))}
+           {!cargando && !errorCarga && tareas.length === 0 && <p>No hay tareas.</p>}
+          {!cargando && !errorCarga && tareas.length > 0 && (
+            <div className="row row-cols-1 row-cols-md-2 g-3">
+              {tareas.map((tarea) => (
+                <div className="col" key={tarea.id}>
+                  <TareaItem
+                    tarea={tarea}
+                    onCambiarEstado={manejarCambiarEstado}
+                    onEliminar={manejarEliminar}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </main>
